@@ -102,3 +102,8 @@ test('Training figures take theme colors and keep the white reading images', () 
   assert.match(lessonSource, /new Uint8ClampedArray\(width \* height \* 4\)\.fill\(255\)/);
   assert.match(app, /addEventListener\('change', \(\) => \{\s*paintPhotoResult\(\);\s*repaintSampleFigures\(\);/);
 });
+
+test('failed images are released for retry and clear returns focus to the file input', () => {
+  assert.match(app, /function photoFailure\(\) \{\s*(?:\/\/[^\n]*\n\s*)?releasePhoto\(\);/);
+  assert.match(app, /element\('photo-clear'\)\.addEventListener\('click', \(\) => \{\s*releasePhoto\(\);\s*element\('photo-file'\)\.focus\(\);/);
+});
